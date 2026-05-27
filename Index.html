@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LocalHost Cloud</title>
+
+<style>
+body{
+    margin:0;
+    background:white;
+    font-family:Arial;
+    text-align:center;
+}
+
+h1{
+    font-family:serif;
+    margin-top:20px;
+    font-size:40px;
+}
+
+img{
+    width:280px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+.panel{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:20px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.fullpanel{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:white;
+    padding-top:100px;
+}
+
+input{
+    padding:10px;
+    width:220px;
+}
+
+button{
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+.green-btn{
+    margin-top:30px;
+    background:limegreen;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    animation:blink 1s infinite;
+    box-shadow:0 0 20px limegreen;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.4;}
+    100%{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>LocalHost cloud</h1>
+
+<img 
+src="https://i.ibb.co/wZC2cX75/Screenshot-20260527-153837.jpg"
+onclick="abrirPanel()"
+>
+
+<div class="panel" id="panel1">
+    <h2>Cloud link</h2>
+
+    <input type="text" id="texto" placeholder="Pega algo...">
+
+    <button onclick="enviar()">Enviar</button>
+</div>
+
+<div class="fullpanel" id="panel2">
+
+    <h2>Servidor activo</h2>
+
+    <p id="resultado"></p>
+
+    <button class="green-btn">
+        Corriendo servidor
+    </button>
+
+</div>
+
+<script>
+function abrirPanel(){
+    document.getElementById("panel1").style.display="block";
+}
+
+function enviar(){
+    let valor = document.getElementById("texto").value;
+
+    document.getElementById("resultado").innerText = valor;
+
+    document.getElementById("panel1").style.display="none";
+    document.getElementById("panel2").style.display="block";
+}
+</script>
+
+</body>
+</html>
